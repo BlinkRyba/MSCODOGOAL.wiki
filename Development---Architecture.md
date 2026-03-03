@@ -10,16 +10,16 @@ High-Level Architecture
 
 MSC Odo Goal is split into two main parts:
 
-1. Base Mod (Unity / MSC Loader)
+1. Base Mod (_Unity_ / _MSC Loader_)
 
-2. External Bridges (Streamlabs / TikTok)
+2. External Bridges (_Streamlabs_ / _TikTok_)
 
-These communicate using a local WebSocket connection.
+These communicate using a local _WebSocket_ connection.
 
 Why Use Bridges?
 ------------------------------------------------------
 
-The mod itself does NOT connect directly to:
+The mod itself does **NOT** connect directly to:
 
 * Twitch
 
@@ -27,7 +27,7 @@ The mod itself does NOT connect directly to:
 
 * TikTok
 
-Instead, separate bridge applications handle:
+Instead, separate _bridge applications_ handle:
 
 * Platform authentication
 
@@ -62,21 +62,21 @@ The base mod handles:
 
 * Timer tracking
 
-* Save persistence (save.txt)
+* Save persistence `(save.txt)`
 
-* Connecting to bridges via WebSocket
+* Connecting to bridges via _WebSocket_
 
 * Safe reconnect logic
 
 The mod does NOT:
 
-* Convert USD to KM
+* Convert _USD_ to _KM_
 
-* Authenticate with streaming platforms
+* Authenticate with _streaming platforms_
 
-* Store API tokens
+* Store `API tokens`
 
-All event conversion is handled by the bridges.
+All event conversion is handled by the _bridges_.
 
 Bridge Responsibilities
 ------------------------------------------------------
@@ -117,29 +117,29 @@ WebSocket Communication
 
 Communication happens locally via:
 
-ws://127.0.0.1:<port>/
+`ws://127.0.0.1:<port>/`
 
 Default ports:
 
-* Streamlabs: 8765
+* Streamlabs: `8765`
 
-* TikTok: 8766
+* TikTok: `8766`
 
-The mod connects to bridges using websocket-sharp via reflection.
+The mod connects to bridges using _websocket-sharp_ via `reflection`.
 
-Bridges must be started manually.
+Bridges must be started **manually**.
 
 Reconnect Logic
 ------------------------------------------------------
 
 To prevent console spam and infinite reconnect loops:
 
-* The mod attempts to connect up to 3 times.
+* The mod attempts to connect up to _3_ times.
 
-* If all 3 attempts fail, retries are locked.
+* If all 3 attempts fail, retries are _locked_.
 
 * User must press:
-  "Try Connect to Bridges Now"
+  "_Try Connect to Bridges Now_"
 
 This applies whether:
 
@@ -168,7 +168,7 @@ Stored values:
 
 * `hud_scale`
 
-The save file is simple key:value format for reliability and compatibility.
+The _save file_ is simple `key:value` format for reliability and compatibility.
 
 HUD System
 
@@ -183,6 +183,6 @@ The HUD:
 
 * Is draggable
 
-* Is scalable (0.5x–2.5x)
+* Is scalable `(0.5x–2.5x)`
 
-No Unity UI canvases are used — rendering is done in OnGUI.
+No _Unity UI canvases_ are used — rendering is done in _OnGUI_.
